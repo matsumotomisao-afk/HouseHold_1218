@@ -1,0 +1,73 @@
+@model HouseHold_1218.Models.Payment
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Payment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Posted" class="control-label"></label>
+                <input asp-for="Posted" class="form-control" />
+                <span asp-validation-for="Posted" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="InOut" class="control-label"></label>
+                <input asp-for="InOut" class="form-check-input" />
+                <span asp-validation-for="InOut" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubjectNameId" class="control-label"></label>
+                <select asp-for="SubjectNameId" class="form-control" asp-items="ViewBag.SubjectNameId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ItemName" class="control-label"></label>
+                <input asp-for="ItemName" class="form-control" />
+                <span asp-validation-for="ItemName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PaymentName" class="control-label"></label>
+                <input asp-for="PaymentName" class="form-control" />
+                <span asp-validation-for="PaymentName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PaymentTypeId" class="control-label"></label>
+                <select asp-for="PaymentTypeId" class="form-control" asp-items="ViewBag.PaymentTypeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="PaymentMethodId" class="control-label"></label>
+                <select asp-for="PaymentMethodId" class="form-control" asp-items="ViewBag.PaymentMethodId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IncomeCategoryId" class="control-label"></label>
+                <select asp-for="IncomeCategoryId" class="form-control" asp-items="ViewBag.IncomeCategoryId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IncomeTypeId" class="control-label"></label>
+                <select asp-for="IncomeTypeId" class="form-control" asp-items="ViewBag.IncomeTypeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Amount" class="control-label"></label>
+                <input asp-for="Amount" class="form-control" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
